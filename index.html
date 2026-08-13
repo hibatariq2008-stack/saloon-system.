@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gloss & Glow Saloon & Spa System.</title>
+    <link rel="stylesheet" href="index.css"/>
+  </head>
+  <body>
+<header>
+  <navbar class="cover">
+  <nav class="nav">
+<h2 class="logo">Gloss & Glow</h2>
+<ul>
+  <li>Home</li>
+  <li>Services</li>
+  <li>About Us</li>
+  <li>Contact</li>
+</ul>
+<button class="butt" id="cartBtn" onclick="showCart()">Cart (0)</button>
+  </nav>
+  </navbar>
+</header>
+<section class="hero">
+  <div class="text">
+  <h1 style="animation-delay: 0.5s;">Welcome To Gloss & Glow Saloon.</h1>
+  <h3 style="animation-delay: 1s";>Thankyou For Coming Here</h3>
+  <h3 style="animation-delay: 1.5s;">Book your favorite beauty, facial, and </h3>
+ <h3 style="animation-delay: 2s;">spa services online easily.</h3>
+ <button class="btn3" style="animation-delay: 2.5s;">For booking scroll down</button>
+</div>
+</section>
+  <h1 class="h11"> 🌸 Our Services 🌸 </h1>
+<section class="services-container">
+  <div class="card">
+<img src="collection-of-makeup-products-and-brushes-glamorous-beauty-essentials-free-photo.jpg" alt="bridal makeup"/>
+  <h3 class="text2">Bridal Makeup</h3>
+  <p class="text2">Price: Rs. 30,000</p>
+  <button onclick="addToCart('Bridal Makeup', 30000)">Book Now</button>
+  </div>
+  <div class="card">
+<img src="minimal-bridal-makeup-essentials-flatlay.webp" alt="party makeup"/>
+  <h3 class="text2">Party Makeup</h3>
+  <p class="text2">Price: Rs. 20,000</p>
+  <button onclick="addToCart('party Makeup', 20000)">Book Now</button>
+  </div>
+  <div class="card">
+    <img src="hydrafacial-system-with-vacuum-suction-technology-facial-treatment-equipment-for-skincare-clinics.png" alt="hydra facial"/>
+  <h3 class="text2" >hydra facial</h3>
+  <p class="text2" >Price: Rs. 5000</p>
+  <button onclick="addToCart('hydra Facial', 5000)">Book Now</button>
+  </div>
+    <div class="card">
+ <img src="Kit-professional_web.webp" alt="gold facial"/>
+  <h3 class="text2">Gold facial</h3>
+  <p class="text2">Price: Rs. 10,000 </p>
+  <button onclick="addToCart('Gold Facial', 10000)">Book Now</button>
+    </div>
+  <div class="card">
+     <img src="hair-stylist-tools-pink-background-scissors-brush-comb-curling-iron-home-hair-care-beauty-salon-tools-hairdresser-s-equipment-top-view-flat-lay-scaled.jpg" alt="Hair cut and styling"/>
+  <h3 class="text2" >Hair cut and styling</h3>
+  <p class="text2">Price: Rs. 15000</p>
+  <button onclick="addToCart('Hair cut and styling', 15000)">Book Now</button>
+  </div>
+  <div class="card">
+     <img src="aromatherapy-spa-home-featured.jpg" alt="Aroma Therapy Spa"/>
+  <h3 class="text2">Aroma Therapy Spa</h3>
+  <p class="text2">Price: Rs. 15000</p>
+  <button onclick="addToCart('Aroma Therapy Spa', 15000)">Book Now</button>
+  </div>
+</section>
+  <hr>
+<footer>
+ <p>© 2026 Gloss & Glow. All rights reserved.</p>
+  <p>Mon - Sat: 10 AM - 8 PM</p>
+  <p>Instagram || Facebook || WhatsApp</p>
+</footer>
+   <hr>
+
+
+    <script> 
+var customerCart = []
+function addToCart(service, price){
+  var item = {name : service, price : price};
+  customerCart.push(item);
+var btn = document.getElementById("cartBtn");
+btn.innerText = "cart" + customerCart.length;
+alert("added sucessfully")
+}
+function showCart(){
+ if(customerCart.length === 0){
+  alert("your cart is empty");
+  return;
+ }
+ var total = customerCart.reduce(function(sum, item){
+  return sum + item.price;
+},0);
+var list = "Your Selected Services:\n\n";
+    for (var item of customerCart) {
+        list += item.name + " - Rs. " + item.price + "\n";
+    }
+    alert(list + "\nTotal Bill: Rs. " + total);
+}
+    </script>
+  </body>
+</html>
